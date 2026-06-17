@@ -40,9 +40,6 @@ RUN apt-get update && \
 # Ensure supervisor is installed using pip as well
 RUN python3.9 -m pip install supervisor
 
-# Set Python 3.9 as default
-RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.9 1
-
 COPY requirements.txt /tmp/requirements.txt
 
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
